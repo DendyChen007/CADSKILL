@@ -1,0 +1,42 @@
+{
+  "name": "dsh-cad-kb",
+  "version": "0.6.1",
+  "description": "CAD/建筑规范与图集图片知识库（DSH 插件）：为 cad-interior-drawing skill 提供图集页图、表格截图等图片资源的本地检索与取图（MCP），并附带本地网页搜索应用。",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "license": "MIT",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "mcp",
+    "cad",
+    "atlas",
+    "knowledge-base"
+  ],
+  "files": [
+    "lib",
+    "bin",
+    "app",
+    "tools",
+    "data",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-chat",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ],
+      "platform": "web"
+    }
+  }
+}

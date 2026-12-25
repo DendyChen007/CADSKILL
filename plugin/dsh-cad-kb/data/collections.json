@@ -1,0 +1,650 @@
+[
+  {
+    "id": "DB32-4066-2021",
+    "added": "2026-12-20",
+    "title": "DB32/4066-2021 居住建筑热环境和节能设计标准（原件扫描页）",
+    "type": "standard",
+    "note": "",
+    "source": "DB32_4066-2021_原版.pdf",
+    "count": 71
+  },
+  {
+    "id": "GB50222-2017",
+    "added": "2026-12-20",
+    "title": "《建筑内部装修设计防火规范》GB50222-2017（消防规范网）",
+    "type": "standard",
+    "note": "消防规范网图片抓取 2026-12-20",
+    "source": "https://gf.cabr-fire.com/list-985.htm",
+    "count": 9
+  },
+  {
+    "id": "GBT50104-2010",
+    "added": "2026-12-20",
+    "title": "《建筑制图标准》GBT 50104-2010（消防规范网）",
+    "type": "standard",
+    "note": "消防规范网图片抓取 2026-12-20",
+    "source": "https://gf.cabr-fire.com/list-278.htm",
+    "count": 48
+  },
+  {
+    "id": "GBT50001-2017",
+    "added": "2026-12-20",
+    "title": "《房屋建筑制图统一标准》GBT 50001-2017（消防规范网）",
+    "type": "standard",
+    "note": "消防规范网图片抓取 2026-12-20",
+    "source": "https://gf.cabr-fire.com/list-1658.htm",
+    "count": 197
+  },
+  {
+    "id": "13J502-1",
+    "added": "2026-12-20",
+    "title": "13J502-1 内装修-墙面装修",
+    "type": "atlas",
+    "note": "本地微信文件找到的图集PDF，163页",
+    "source": "13J502-1内装修-墙面装修.pdf",
+    "count": 163
+  },
+  {
+    "id": "CJJ14-2016",
+    "added": "2026-12-20",
+    "title": "《城市公共厕所设计标准》CJJ14-2016（消防规范网）",
+    "type": "standard",
+    "note": "消防规范网图片抓取 2026-12-20",
+    "source": "https://gf.cabr-fire.com/list-1695.htm",
+    "count": 38
+  },
+  {
+    "id": "JGJ113-2015",
+    "added": "2026-12-20",
+    "title": "《建筑玻璃应用技术规程附条文》JGJ113-2015（消防规范网）",
+    "type": "standard",
+    "note": "消防规范网图片抓取 2026-12-20",
+    "source": "https://gf.cabr-fire.com/list-1087.htm",
+    "count": 90
+  },
+  {
+    "id": "GB50037-2013",
+    "added": "2026-12-20",
+    "title": "《建筑地面设计规范 含条文说明》GB50037-2013（消防规范网）",
+    "type": "standard",
+    "note": "消防规范网图片抓取 2026-12-20",
+    "source": "https://gf.cabr-fire.com/list-1741.htm",
+    "count": 29
+  },
+  {
+    "id": "DB32-3920-2020",
+    "added": "2026-12-20",
+    "title": "DB32/3920-2020 住宅设计标准（江苏）",
+    "type": "standard",
+    "note": "全国标准信息公共服务平台(地方标准)官方下载 PDF，57页",
+    "source": "DB32_3920-2020_原版.pdf",
+    "count": 57
+  },
+  {
+    "id": "GBT18883-2022",
+    "added": "2026-12-20",
+    "title": "GB/T 18883-2022 室内空气质量标准",
+    "type": "standard",
+    "note": "国家疾控局官网公开 PDF；Windows离线OCR补全48页",
+    "source": "GBT_18883-2022_原版.pdf",
+    "count": 49
+  },
+  {
+    "id": "GB51039-2014",
+    "added": "2026-12-20",
+    "title": "《综合医院建筑设计规范》GB51039-2014（消防规范网）",
+    "type": "standard",
+    "note": "消防规范网图片抓取 2026-12-20",
+    "source": "https://gf.cabr-fire.com/list-2364.htm",
+    "count": 16
+  },
+  {
+    "id": "NJ图审-装饰装修审查指南-2022修订",
+    "added": "2026-12-20",
+    "title": "民用建筑室内装饰装修施工图设计文件审查指南（建筑专业）2022年修订版（南京）",
+    "type": "standard",
+    "note": "南京市图审中心官网附件 PDF，67页；试行版(2021-024)已废止，本为2022-016修订版",
+    "source": "民用建筑室内装饰装修施工图设计文件审查指南_2022修订版.pdf",
+    "count": 67
+  },
+  {
+    "id": "GB50166-2019",
+    "added": "2026-12-20",
+    "title": "《火灾自动报警系统施工及验收标准》GB 50166-2019（消防规范网）",
+    "type": "standard",
+    "note": "消防规范网图片抓取 2026-12-20",
+    "source": "https://gf.cabr-fire.com/list-1115.htm",
+    "count": 76
+  },
+  {
+    "id": "gf-1555",
+    "added": "2026-12-20",
+    "title": "江苏省建设工程消防设计审查验收常见技术难点问题解答2.0（消防规范网）",
+    "type": "standard",
+    "note": "消防规范网图片抓取 2026-12-20",
+    "source": "https://gf.cabr-fire.com/list-1555.htm",
+    "count": 38
+  },
+  {
+    "id": "GBT11977-2008",
+    "added": "2026-12-20",
+    "title": "《住宅卫生间功能及尺寸系列》GBT 11977-2008（消防规范网）",
+    "type": "standard",
+    "note": "消防规范网图片抓取 2026-12-20",
+    "source": "https://gf.cabr-fire.com/list-2056.htm",
+    "count": 26
+  },
+  {
+    "id": "GB50003-2011",
+    "added": "2026-12-20",
+    "title": "《砌体结构设计规范》GB50003-2011（消防规范网）",
+    "type": "standard",
+    "note": "消防规范网图片抓取 2026-12-20",
+    "source": "https://gf.cabr-fire.com/list-468.htm",
+    "count": 147
+  },
+  {
+    "id": "GB50763-2012",
+    "added": "2026-12-20",
+    "title": "《无障碍设计规范》GB50763-2012（消防规范网）",
+    "type": "standard",
+    "note": "消防规范网图片抓取 2026-12-20",
+    "source": "https://gf.cabr-fire.com/list-1703.htm",
+    "count": 8
+  },
+  {
+    "id": "GB50016-2014",
+    "added": "2026-12-20",
+    "title": "《建筑设计防火规范》GB50016-2014（2018版）（消防规范网）",
+    "type": "standard",
+    "note": "消防规范网图片抓取 2026-12-20",
+    "source": "https://gf.cabr-fire.com/list-991.htm",
+    "count": 90
+  },
+  {
+    "id": "CJJ12-2013",
+    "added": "2026-12-20",
+    "title": "《家用燃气燃烧器具安装及验收规程》CJJ12-2013（消防规范网）",
+    "type": "standard",
+    "note": "消防规范网图片抓取 2026-12-20",
+    "source": "https://gf.cabr-fire.com/list-2155.htm",
+    "count": 31
+  },
+  {
+    "id": "JGJ367-2015",
+    "added": "2026-12-20",
+    "title": "《住宅室内装饰装修设计规范》JGJ367-2015（消防规范网）",
+    "type": "standard",
+    "note": "消防规范网图片抓取 2026-12-20",
+    "source": "https://gf.cabr-fire.com/list-2126.htm",
+    "count": 1
+  },
+  {
+    "id": "JGJ345-2014",
+    "added": "2026-12-20",
+    "title": "《公共建筑吊顶工程技术规程》JGJ 345-2014（消防规范网）",
+    "type": "standard",
+    "note": "消防规范网图片抓取 2026-12-20",
+    "source": "https://gf.cabr-fire.com/list-2140.htm",
+    "count": 7
+  },
+  {
+    "id": "JGJ450-2018",
+    "added": "2026-12-20",
+    "title": "《老年人照料设施建筑设计标准》JGJ 450-2018（消防规范网）",
+    "type": "standard",
+    "note": "消防规范网图片抓取 2026-12-20",
+    "source": "https://gf.cabr-fire.com/list-1020.htm",
+    "count": 13
+  },
+  {
+    "id": "JGJ298-2013",
+    "added": "2026-12-20",
+    "title": "《住宅室内防水工程技术规范》JGJ298-2013（消防规范网）",
+    "type": "standard",
+    "note": "消防规范网图片抓取 2026-12-20",
+    "source": "https://gf.cabr-fire.com/list-306.htm",
+    "count": 31
+  },
+  {
+    "id": "JGJ331-2014",
+    "added": "2026-12-20",
+    "title": "《建筑地面工程防滑技术规程》JGJ／T331-2014（消防规范网）",
+    "type": "standard",
+    "note": "消防规范网图片抓取 2026-12-20",
+    "source": "https://gf.cabr-fire.com/list-2133.htm",
+    "count": 24
+  },
+  {
+    "id": "JGJT175-2018",
+    "added": "2026-12-20",
+    "title": "《自流平地面工程技术标准》JGJT175-2018（消防规范网）",
+    "type": "standard",
+    "note": "消防规范网图片抓取 2026-12-20",
+    "source": "https://gf.cabr-fire.com/list-2110.htm",
+    "count": 16
+  },
+  {
+    "id": "GB50352-2019",
+    "added": "2026-12-20",
+    "title": "《民用建筑设计统一标准》GB50352-2019（消防规范网）",
+    "type": "standard",
+    "note": "消防规范网图片抓取 2026-12-20",
+    "source": "https://gf.cabr-fire.com/list-1075.htm",
+    "count": 11
+  },
+  {
+    "id": "GB50096-2011",
+    "added": "2026-12-20",
+    "title": "《住宅设计规范》GB50096-2011（消防规范网）",
+    "type": "standard",
+    "note": "消防规范网图片抓取 2026-12-20",
+    "source": "https://gf.cabr-fire.com/list-270.htm",
+    "count": 5
+  },
+  {
+    "id": "JGJ36-2016",
+    "added": "2026-12-20",
+    "title": "《宿舍建筑设计规范》JGJ 36-2016（消防规范网）",
+    "type": "standard",
+    "note": "消防规范网图片抓取 2026-12-20",
+    "source": "https://gf.cabr-fire.com/list-971.htm",
+    "count": 3
+  },
+  {
+    "id": "GB51251-2017",
+    "added": "2026-12-20",
+    "title": "《建筑防烟排烟系统技术标准》GB51251-2017（消防规范网）",
+    "type": "standard",
+    "note": "消防规范网图片抓取 2026-12-20",
+    "source": "https://gf.cabr-fire.com/list-998.htm",
+    "count": 36
+  },
+  {
+    "id": "JGJ436-2018",
+    "added": "2026-12-20",
+    "title": "《住宅建筑室内装修污染控制技术标准》JGJ／T 436-2018（消防规范网）",
+    "type": "standard",
+    "note": "消防规范网图片抓取 2026-12-20",
+    "source": "https://gf.cabr-fire.com/list-2098.htm",
+    "count": 36
+  },
+  {
+    "id": "JGJ242-2011",
+    "added": "2026-12-20",
+    "title": "《住宅建筑电气设计规范》JGJ242-2011（消防规范网）",
+    "type": "standard",
+    "note": "消防规范网图片抓取 2026-12-20",
+    "source": "https://gf.cabr-fire.com/list-536.htm",
+    "count": 12
+  },
+  {
+    "id": "GB50325-2020",
+    "added": "2026-12-20",
+    "title": "《民用建筑工程室内环境污染控制规范》GB 50325-2020（消防规范网）",
+    "type": "standard",
+    "note": "消防规范网图片抓取 2026-12-20",
+    "source": "https://gf.cabr-fire.com/list-1407.htm",
+    "count": 22
+  },
+  {
+    "id": "GB55038-2025",
+    "added": "2026-12-20",
+    "title": "《住宅项目规范》GB55038-2025（消防规范网）",
+    "type": "standard",
+    "note": "消防规范网图片抓取 2026-12-20",
+    "source": "https://gf.cabr-fire.com/list-2369.htm",
+    "count": 10
+  },
+  {
+    "id": "JGJ48-2014",
+    "added": "2026-12-20",
+    "title": "《商店建筑设计规范》JGJ48-2014（消防规范网）",
+    "type": "standard",
+    "note": "消防规范网图片抓取 2026-12-20",
+    "source": "https://gf.cabr-fire.com/list-378.htm",
+    "count": 9
+  },
+  {
+    "id": "JGJ39-2016",
+    "added": "2026-12-20",
+    "title": "《托儿所、幼儿园建筑设计规范》JGJ 39-2016（2019年版）（消防规范网）",
+    "type": "standard",
+    "note": "消防规范网图片抓取 2026-12-20",
+    "source": "https://gf.cabr-fire.com/list-1106.htm",
+    "count": 18
+  },
+  {
+    "id": "GB50067-2014",
+    "added": "2026-12-20",
+    "title": "《汽车库、修车库、停车场设计防火规范》GB50067-2014（消防规范网）",
+    "type": "standard",
+    "note": "消防规范网图片抓取 2026-12-20",
+    "source": "https://gf.cabr-fire.com/list-176.htm",
+    "count": 9
+  },
+  {
+    "id": "CJJ94-2009",
+    "added": "2026-12-20",
+    "title": "《城镇燃气室内工程施工与质量验收规范》CJJ 94-2009（补库 PDF）",
+    "type": "standard",
+    "note": "补库 PDF 2026-12-20（webp）",
+    "source": "1CJJ94-2009《城镇燃气室内工程施工与质量验收规范》.pdf",
+    "count": 54
+  },
+  {
+    "id": "CECS101-98",
+    "added": "2026-12-20",
+    "title": "《建筑瓷板装饰工程技术规程》CECS 101:98（补库 PDF）",
+    "type": "standard",
+    "note": "补库 PDF 2026-12-20（webp）",
+    "source": "CECS 101-98 建筑瓷板装饰工程技术规程.pdf",
+    "count": 40
+  },
+  {
+    "id": "DGJ32J16-2014",
+    "added": "2026-12-20",
+    "title": "《住宅工程质量通病控制标准》DGJ32/J 16-2014（补库 PDF）",
+    "type": "standard",
+    "note": "补库 PDF 2026-12-20（webp）；Windows离线OCR补全70页",
+    "source": "DGJ32 J 16-2014 住宅工程质量通病控制标准.pdf",
+    "count": 82
+  },
+  {
+    "id": "DGJ32J140-2012",
+    "added": "2026-12-20",
+    "title": "《江苏省民用建筑室内装修工程环境质量验收规程》DGJ32/J 140-2012（补库 PDF）",
+    "type": "standard",
+    "note": "补库 PDF 2026-12-20（webp）；Windows离线OCR补全9页",
+    "source": "DGJ32J+140-2012+民用建筑室内装修工程环境质量验收规程.pdf",
+    "count": 25
+  },
+  {
+    "id": "GBT11981-2024",
+    "added": "2026-12-20",
+    "title": "《建筑用轻钢龙骨》GB/T 11981-2024（补库 PDF）",
+    "type": "standard",
+    "note": "补库 PDF 2026-12-20（webp）",
+    "source": "GBT+11981-2024.pdf",
+    "count": 23
+  },
+  {
+    "id": "JCGT60001-2007",
+    "added": "2026-12-20",
+    "title": "《天然石材装饰工程技术规程》JC/T 60001-2007（补库 PDF）",
+    "type": "standard",
+    "note": "补库 PDF 2026-12-20（webp）；Windows离线OCR补全101页",
+    "source": "JCGT 60001-2007 天然石材装饰工程技术规程.pdf",
+    "count": 102
+  },
+  {
+    "id": "TCBDA27-2019",
+    "added": "2026-12-20",
+    "title": "《建筑装饰装修机电末端综合布置技术规程》T/CBDA 27-2019（补库 PDF）",
+    "type": "standard",
+    "note": "补库 PDF 2026-12-20（webp）",
+    "source": "T+CBDA+27-2019+建筑装饰装修机电末端综合布置技术规程.pdf",
+    "count": 1
+  },
+  {
+    "id": "TCECS768-2020",
+    "added": "2026-12-20",
+    "title": "《公寓建筑设计标准》T/CECS 768-2020（补库 PDF）",
+    "type": "standard",
+    "note": "补库 PDF 2026-12-20（webp）",
+    "source": "TCECS+768-2020公寓建筑设计标准.pdf",
+    "count": 51
+  },
+  {
+    "id": "TCECS847-2021",
+    "added": "2026-12-20",
+    "title": "《石膏基自流平砂浆应用技术规程》T/CECS 847-2021（补库 PDF）",
+    "type": "standard",
+    "note": "补库 PDF 2026-12-20（webp）",
+    "source": "TCECS+847-2021+石膏基自流平砂浆应用技术规程.pdf",
+    "count": 38
+  },
+  {
+    "id": "GB55019-2021",
+    "added": "2026-12-20",
+    "title": "《建筑与市政工程无障碍通用规范》GB 55019-2021（补库 PDF）",
+    "type": "standard",
+    "note": "补库 PDF 2026-12-20（webp）",
+    "source": "建筑与市政工程无障碍通用规范.pdf",
+    "count": 20
+  },
+  {
+    "id": "DB33-1006-2017",
+    "added": "2026-12-20",
+    "title": "《浙江省住宅设计标准》DB 33/1006-2017（补库 PDF）",
+    "type": "standard",
+    "note": "补库 PDF 2026-12-20（webp）",
+    "source": "浙江省住宅设计规范.pdf",
+    "count": 141
+  },
+  {
+    "id": "07CJ03-1",
+    "added": "2026-12-21",
+    "title": "07CJ03-1 轻钢龙骨石膏板隔墙、吊顶",
+    "type": "atlas",
+    "note": "本地微信图集 PDF，96 页；扫描件，首页文字取自 skill md 前 4000 字；Windows离线OCR补全95页",
+    "source": "07CJ03-1 轻钢龙骨石膏板隔墙、吊顶.pdf",
+    "count": 96
+  },
+  {
+    "id": "12J502-2",
+    "added": "2026-12-21",
+    "title": "12J502-2 内装修-室内吊顶",
+    "type": "atlas",
+    "note": "本地微信图集 PDF，190 页；Windows离线OCR补全1页",
+    "source": "12J502-2内装修-室内吊顶.pdf",
+    "count": 190
+  },
+  {
+    "id": "12J926",
+    "added": "2026-12-21",
+    "title": "12J926 无障碍设计",
+    "type": "atlas",
+    "note": "本地微信图集 PDF，122 页；扫描件，首页文字取自 skill md 前 4000 字；Windows离线OCR补全118页",
+    "source": "12J926《无障碍设计》.pdf",
+    "count": 122
+  },
+  {
+    "id": "13J502-3",
+    "added": "2026-12-21",
+    "title": "13J502-3 内装修-楼(地)面装修",
+    "type": "atlas",
+    "note": "本地微信图集 PDF，113 页",
+    "source": "13J502-3内装修-楼(地)面装修.pdf",
+    "count": 113
+  },
+  {
+    "id": "13J811-1",
+    "added": "2026-12-21",
+    "title": "13J811-1 《建筑设计防火规范》图示",
+    "type": "atlas",
+    "note": "本地微信图集 PDF，240 页；扫描件，首页文字取自 skill md 前 4000 字；Windows离线OCR补全239页",
+    "source": "13J811-1《建筑设计防火规范》图示.pdf",
+    "count": 240
+  },
+  {
+    "id": "13J815",
+    "added": "2026-12-21",
+    "title": "13J815 《住宅设计规范》图示",
+    "type": "atlas",
+    "note": "本地微信图集 PDF，82 页；扫描件，首页文字取自 skill md 前 4000 字；Windows离线OCR补全81页",
+    "source": "13J815《住宅设计规范》图示.pdf",
+    "count": 82
+  },
+  {
+    "id": "20J813",
+    "added": "2026-12-21",
+    "title": "20J813 民用建筑设计统一标准图示",
+    "type": "atlas",
+    "note": "本地微信图集 PDF，160 页；Windows离线OCR补全1页",
+    "source": "20J813 民用建筑设计统一标准图示.pdf",
+    "count": 160
+  },
+  {
+    "id": "22J403-1",
+    "added": "2026-12-21",
+    "title": "22J403-1 楼梯 栏杆 栏板（一）",
+    "type": "atlas",
+    "note": "本地微信图集 PDF，207 页；扫描件，首页文字取自 skill md 前 4000 字；Windows离线OCR补全206页",
+    "source": "22J403-1 楼梯 栏杆 栏板（一）(替代15J403-1）.pdf",
+    "count": 207
+  },
+  {
+    "id": "GB55036-2022",
+    "added": "2026-12-21",
+    "title": "《消防设施通用规范》GB 55036-2022（消防规范网）",
+    "type": "standard",
+    "note": "外链离线补图（1 张 webp，含条文/图号/URL 映射）",
+    "source": "https://gf.cabr-fire.com/",
+    "count": 1
+  },
+  {
+    "id": "GB55003-2021",
+    "added": "2026-12-21",
+    "title": "《建筑与市政地基基础通用规范》GB 55003-2021（消防规范网）",
+    "type": "standard",
+    "note": "外链离线补图（2 张 webp，含条文/图号/URL 映射）",
+    "source": "https://gf.cabr-fire.com/",
+    "count": 2
+  },
+  {
+    "id": "GB55002-2021",
+    "added": "2026-12-21",
+    "title": "《建筑与市政工程抗震通用规范》GB 55002-2021（消防规范网）",
+    "type": "standard",
+    "note": "外链离线补图（38 张 webp，含条文/图号/URL 映射）",
+    "source": "https://gf.cabr-fire.com/",
+    "count": 38
+  },
+  {
+    "id": "GB55015-2021",
+    "added": "2026-12-21",
+    "title": "《建筑节能与可再生能源利用通用规范》GB 55015-2021（消防规范网）",
+    "type": "standard",
+    "note": "外链离线补图（125 张 webp，含条文/图号/URL 映射）",
+    "source": "https://gf.cabr-fire.com/",
+    "count": 125
+  },
+  {
+    "id": "GB55021-2021",
+    "added": "2026-12-21",
+    "title": "《既有建筑鉴定与加固通用规范》GB 55021-2021（消防规范网）",
+    "type": "standard",
+    "note": "外链离线补图（19 张 webp，含条文/图号/URL 映射）",
+    "source": "https://gf.cabr-fire.com/",
+    "count": 19
+  },
+  {
+    "id": "GB55005-2021",
+    "added": "2026-12-21",
+    "title": "《木结构通用规范》GB 55005-2021（消防规范网）",
+    "type": "standard",
+    "note": "外链离线补图（1 张 webp，含条文/图号/URL 映射）",
+    "source": "https://gf.cabr-fire.com/",
+    "count": 1
+  },
+  {
+    "id": "GB55008-2021",
+    "added": "2026-12-21",
+    "title": "《混凝土结构通用规范》GB 55008-2021（消防规范网）",
+    "type": "standard",
+    "note": "外链离线补图（11 张 webp，含条文/图号/URL 映射）",
+    "source": "https://gf.cabr-fire.com/",
+    "count": 11
+  },
+  {
+    "id": "GB55007-2021",
+    "added": "2026-12-21",
+    "title": "《砌体结构通用规范》GB 55007-2021（消防规范网）",
+    "type": "standard",
+    "note": "外链离线补图（6 张 webp，含条文/图号/URL 映射）",
+    "source": "https://gf.cabr-fire.com/",
+    "count": 6
+  },
+  {
+    "id": "GB55004-2021",
+    "added": "2026-12-21",
+    "title": "《组合结构通用规范》GB 55004-2021（消防规范网）",
+    "type": "standard",
+    "note": "外链离线补图（6 张 webp，含条文/图号/URL 映射）",
+    "source": "https://gf.cabr-fire.com/",
+    "count": 6
+  },
+  {
+    "id": "JGJT470-2019",
+    "added": "2026-12-21",
+    "title": "《建筑防护栏杆技术标准》JGJ-T 470-2019（消防规范网）",
+    "type": "standard",
+    "note": "外链离线补图（6 张 webp，含条文/图号/URL 映射）",
+    "source": "https://gf.cabr-fire.com/",
+    "count": 6
+  },
+  {
+    "id": "GB50736-2012",
+    "added": "2026-12-21",
+    "title": "《民用建筑供暖通风与空气调节设计规范》GB 50736-2012（消防规范网）",
+    "type": "standard",
+    "note": "外链离线补图（289 张 webp，含条文/图号/URL 映射）",
+    "source": "https://gf.cabr-fire.com/",
+    "count": 289
+  },
+  {
+    "id": "GB55009-2021",
+    "added": "2026-12-21",
+    "title": "《燃气工程项目规范》GB 55009-2021（消防规范网）",
+    "type": "standard",
+    "note": "外链离线补图（8 张 webp，含条文/图号/URL 映射）",
+    "source": "https://gf.cabr-fire.com/",
+    "count": 8
+  },
+  {
+    "id": "GBT7588.1-2020",
+    "added": "2026-12-21",
+    "title": "《电梯制造与安装安全规范 第1部分：乘客电梯和载货电梯》GB-T 7588.1-2020（消防规范网）",
+    "type": "standard",
+    "note": "外链离线补图（80 张 webp，含条文/图号/URL 映射）",
+    "source": "https://gf.cabr-fire.com/",
+    "count": 80
+  },
+  {
+    "id": "GB6566-2010",
+    "added": "2026-12-21",
+    "title": "《建筑材料放射性核素限量》GB 6566-2010（消防规范网）",
+    "type": "standard",
+    "note": "外链离线补图（3 张 webp，含条文/图号/URL 映射）",
+    "source": "https://gf.cabr-fire.com/",
+    "count": 3
+  },
+  {
+    "id": "GBT50034-2024",
+    "added": "2026-12-21",
+    "title": "《建筑照明设计标准》GB-T 50034-2024（消防规范网）",
+    "type": "standard",
+    "note": "外链离线补图（101 张 webp，含条文/图号/URL 映射）",
+    "source": "https://gf.cabr-fire.com/",
+    "count": 101
+  },
+  {
+    "id": "GB50300-2013",
+    "added": "2026-12-21",
+    "title": "《建筑工程施工质量验收统一标准》GB 50300-2013（消防规范网）",
+    "type": "standard",
+    "note": "外链离线补图（29 张 webp，含条文/图号/URL 映射）",
+    "source": "https://gf.cabr-fire.com/",
+    "count": 29
+  },
+  {
+    "id": "JGJ100-2015",
+    "added": "2026-12-21",
+    "title": "《车库建筑设计规范》JGJ 100-2015（消防规范网）",
+    "type": "standard",
+    "note": "外链离线补图（27 张 webp，含条文/图号/URL 映射）",
+    "source": "https://gf.cabr-fire.com/",
+    "count": 27
+  }
+]

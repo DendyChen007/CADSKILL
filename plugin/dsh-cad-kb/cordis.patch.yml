@@ -1,0 +1,17 @@
+- insert:
+    # 1) 把启动器与 MCP 服务铺到固定目录（%LOCALAPPDATA%\dsh-cad-kb）
+    - id: cad-kb-setup
+      name: dsh-cad-kb
+    # 2) 用 DSH 自带的 MCP 客户端拉起本地图片知识库
+    - id: cad-kb
+      name: "@deepseek-ai/dsh-mcp-client"
+      config:
+        serverName: cad-kb
+        transport: stdio
+        command: "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+        args:
+          - "-NoProfile"
+          - "-ExecutionPolicy"
+          - "Bypass"
+          - "-Command"
+          - '& (Join-Path $env:LOCALAPPDATA "dsh-cad-kb\bin\run.ps1")'

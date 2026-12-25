@@ -1,0 +1,6 @@
+# 中间副本 / 渲染产物（首次运行时自动生成）
+work/
+skill/**/work/
+__pycache__/
+*.pyc
+*.log

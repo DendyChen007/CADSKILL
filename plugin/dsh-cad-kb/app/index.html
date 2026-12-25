@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>规范图集搜索</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <img class="logo" src="/app-icon.png" alt="" aria-hidden="true">
+        <div class="brand-text">
+          <div class="title">规范图集搜索</div>
+          <div class="subtitle" id="statusLine">本地检索 · 条文与页图</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="stats-badge" id="statsBadge" title="索引统计"></span>
+        <button class="btn ghost" id="favBtn" type="button" title="查看本地收藏的常用条文">收藏夹</button>
+        <button class="btn ghost" id="checklistBtn" type="button" title="按建筑类型/地区/图种浏览 138 条审查速查表">审查速查表</button>
+        <button class="btn ghost" id="reindexBtn" type="button" title="强制重建本地检索索引">刷新索引</button>
+        <button class="btn ghost" id="quitBtn" type="button" title="停止后台检索服务">退出服务</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="side-filter">
+          <input id="stdFilter" type="search" autocomplete="off" spellcheck="false" placeholder="规范名过滤…" aria-label="规范名过滤">
+          <button id="stdFilterClear" type="button" class="mini-clear" hidden aria-label="清空规范名过滤">×</button>
+        </div>
+        <div class="side-tools">
+          <span class="side-hint">按分类浏览</span>
+          <button id="toggleAllBtn" type="button" class="link-btn">展开全部</button>
+        </div>
+        <nav id="tree" class="tree" aria-label="规范分类"></nav>
+      </aside>
+
+      <main class="main" id="main">
+        <div class="searchrow">
+          <button id="backBtn" type="button" class="back-btn" hidden>← 返回</button>
+          <div class="searchbox">
+            <span class="search-ico" aria-hidden="true">⌕</span>
+            <input id="q" type="search" autocomplete="off" spellcheck="false"
+                   placeholder="输入条文号、关键词或规范名，如 5.5.2 / 栏杆 / GB50016" aria-label="搜索">
+            <button id="qClear" type="button" class="mini-clear" hidden aria-label="清空搜索">×</button>
+          </div>
+        </div>
+        <div id="crumbs" class="crumbs" hidden></div>
+        <section id="view" class="view" aria-live="polite"></section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h3 id="modalTitle"></h3>
+      <p id="modalText"></p>
+      <div id="modalActions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

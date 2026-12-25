@@ -1,0 +1,5 @@
+# Replacement layer for the built-in user-question card.
+# The built-in row `ui-user-questions` is disabled in the profile patch layer.
+- insert:
+    - id: ui-user-questions-onepage
+      name: dsh-ui-user-questions-onepage
