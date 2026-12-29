@@ -42,8 +42,15 @@ TAG_BLOCK = "DH-材料索引"
 # 与 152 模板 GA-材料索引 同几何：框 (0,-0.8)-(15.3,3.8)，竖线 x=6；WD 左格、01 右格、R 框下整行。
 TAG_W = 15.3
 TAG_FRAME_COLOR = 5          # 用户 2026-12-25：方框线用 5 号蓝色线（属性文字大小/颜色不变）
-LEADER_DIMSTYLE = "HBA-LEADER"  # 索引线 = LEADER（LE/QLEADER 效果），箭头大小 1
-LEADER_ARROW = 0.01           # 用户 2026-12-25：箭头大小 0.01（纸面尺寸）
+LEADER_DIMSTYLE = "HBA-LEADER"  # 索引线 = LEADER（LE/QLEADER 效果）
+# 用户 m02081：材料标注箭头大小按底图 175 的 HBA_100 形式（纸面高 6.667mm = 20 单位 × 0.1 × 100/30）；
+# 用户 m02986：箭头形式改用底图 175 自带的 CCD_Leader_Arrow 块（白色 ">" BYBLOCK）。
+# 布局纸面按视口比例折算：dimscale = 100 / 视口分母（1:30 → 3.333，1:50 → 2.0），
+# dimasz 按箭头块实际高度折算：dimasz = 6.667 / (块高 × dimscale)。
+LEADER_ARROW_BLOCK = "CCD_Leader_Arrow"
+LEADER_ARROW = 0.1            # 旧 tick 的 dimasz（保留兼容）
+LEADER_ARROW_PAPER_H = 6.667  # 纸面箭头高度（mm）= 底图 HBA_100 tick 的纸面尺寸
+LEADER_ARROW_SCALE_DIV = 100.0  # dimscale = 100 / 视口分母（1:30 → 3.333）
 LEADER_LANDING = 15.0         # 用户 2026-12-25：折线“平行一段”（水平落线）固定 15mm（纸面尺寸）
 TAG_POS = {
     # tag: (x 相对块, y 相对块, 字高)
@@ -89,9 +96,38 @@ def ensure_material_tag_frame_color(doc, name=TAG_BLOCK, color=TAG_FRAME_COLOR):
             e.dxf.color = color
 
 
-def ensure_leader_style(doc, name=LEADER_DIMSTYLE, arrow_size=None):
-    """建/更新 LEADER 用的标注样式：实心箭头（非斜线 tick）、箭头大小 = arrow_size（默认 1.0mm）。"""
-    sz = arrow_size if arrow_size is not None else LEADER_ARROW
+def _block_height(doc, name):
+    """块内图元 y 方向高度（LINE/SOLID/LWPOLYLINE），找不到返回 None。"""
+    if name not in doc.blocks:
+        return None
+    ys = []
+    for e in doc.blocks.get(name):
+        t = e.dxftype()
+        if t == "LINE":
+            ys += [e.dxf.start.y, e.dxf.end.y]
+        elif t == "SOLID":
+            ys += [e.dxf.vtx0.y, e.dxf.vtx1.y, e.dxf.vtx2.y, e.dxf.vtx3.y]
+        elif t == "LWPOLYLINE":
+            ys += [p[1] for p in e.get_points()]
+    return (max(ys) - min(ys)) if ys else None
+
+
+def ensure_leader_style(doc, name=LEADER_DIMSTYLE, arrow_size=None, arrow_scale=None):
+    """建/更新 LEADER 用的标注样式：箭头 = 底图 175 的 CCD_Leader_Arrow（白色 ">"，用户 m02986）。
+
+    arrow_size: dimasz（不给则按箭头块高度折算，使纸面箭头高 = 6.667mm）
+    arrow_scale: dimscale（默认 100/30 = 3.333，对应 1:30；1:50 用 100/50 = 2.0）
+    """
+    sc = arrow_scale if arrow_scale is not None else (LEADER_ARROW_SCALE_DIV / 30.0)
+    if arrow_size is not None:
+        sz = arrow_size
+    else:
+        h = _block_height(doc, LEADER_ARROW_BLOCK)
+        if h is None and LEADER_ARROW_BLOCK != "HBA_Dimension_Tick":
+            h = _block_height(doc, "HBA_Dimension_Tick")
+        if not h:
+            h = 1.704 if LEADER_ARROW_BLOCK == "CCD_Leader_Arrow" else 20.0
+        sz = LEADER_ARROW_PAPER_H / (h * sc)
     if name in doc.dimstyles:
         ds = doc.dimstyles.get(name)
     else:
@@ -100,7 +136,8 @@ def ensure_leader_style(doc, name=LEADER_DIMSTYLE, arrow_size=None):
         else:
             ds = doc.dimstyles.new(name)
     ds.dxf.dimasz = sz
-    ds.dxf.dimblk = ""
+    ds.dxf.dimblk = LEADER_ARROW_BLOCK
+    ds.dxf.dimscale = sc
     ds.dxf.dimtsz = 0.0
     ds.dxf.dimtxt = ds.dxf.get("dimtxt", 2.5) or 2.5
     ds.dxf.dimtad = 1
@@ -111,9 +148,30 @@ def ensure_leader_style(doc, name=LEADER_DIMSTYLE, arrow_size=None):
     return ds
 
 
+def ensure_tick_block(doc, name=LEADER_ARROW_BLOCK):
+    """确保箭头块存在：默认 CCD_Leader_Arrow（白色 ">"，照底图 175 定义，BYBLOCK color 0）；
+    其他名字（如 HBA_Dimension_Tick）照底图 175 定义建（两条 LINE + SOLID 三角）。"""
+    if name in doc.blocks:
+        return doc.blocks.get(name)
+    blk = doc.blocks.new(name)
+    if name == "CCD_Leader_Arrow":
+        blk.add_line((0.0, 0.0), (-1.0, 0.0), dxfattribs={"layer": "0", "color": 0})
+        blk.add_solid([(-0.86, 0.67), (-0.6, 0.85), (0.0, 0.0), (-0.24, 0.0)],
+                      dxfattribs={"layer": "0", "color": 0})
+        blk.add_solid([(-0.86, -0.67), (-0.6, -0.85), (0.0, 0.0), (-0.24, 0.0)],
+                      dxfattribs={"layer": "0", "color": 0})
+        return blk
+    blk.add_line((0.0, 0.0), (10.0, 0.0), dxfattribs={"layer": "0", "color": 0})
+    blk.add_line((-10.0, 0.0), (0.0, 0.0), dxfattribs={"layer": "0", "color": 0})
+    blk.add_solid([(-10.0, -7.0), (-7.0, -10.0), (7.0, 10.0), (10.0, 7.0)],
+                  dxfattribs={"layer": "0", "color": 50})
+    return blk
+
+
 def add_material_tag(layout, doc, x, y, code, number, material,
                      layer="SH-Notes-图签&文字", block_name=TAG_BLOCK,
-                     leader_from=None, leader_layer="0", marker=None, arrow_size=None):
+                     leader_from=None, leader_layer="0", marker=None, arrow_size=None,
+                     arrow_scale=None):
     """在纸面 (x,y) 处插入一个材料索引标签（WD/01/R 三个属性），返回 INSERT 实体。
 
     leader_from: 纸面坐标 (px,py)，给出时画 CAD 的 LEADER（LE/QLEADER 效果）：
@@ -124,10 +182,13 @@ def add_material_tag(layout, doc, x, y, code, number, material,
     """
     create_material_tag_block(doc, block_name)
     ensure_material_tag_frame_color(doc, block_name)
-    br = layout.add_blockref(block_name, (x, y), dxfattribs={"layer": layer})
+    ensure_tick_block(doc)
+    br = layout.add_blockref(block_name, (x, y), dxfattribs={"layer": layer, "color": 256})
     for tag, val in (("WD", code), ("01", number), ("R", material)):
         tx, ty, h = TAG_POS[tag]
-        a = br.add_attrib(tag, val, (x + tx, y + ty), dxfattribs={"layer": layer, "height": h})
+        # 用户 m02081：材料标注属性块字 = 黄色 2 号色
+        a = br.add_attrib(tag, val, (x + tx, y + ty),
+                          dxfattribs={"layer": layer, "height": h, "color": 2})
         a.dxf.text = val
     if leader_from is not None:
         px, py = leader_from
@@ -139,7 +200,7 @@ def add_material_tag(layout, doc, x, y, code, number, material,
         else:
             ax = x + TAG_W             # 材质在右 → 接右竖边
             bend_x = ax + LEADER_LANDING
-        ensure_leader_style(doc, arrow_size=arrow_size)
+        ensure_leader_style(doc, arrow_size=arrow_size, arrow_scale=arrow_scale)
         if abs(ay - py) < 0.05:
             verts = [(px, py), (ax, ay)]            # 平行直线
         else:

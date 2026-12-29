@@ -82,15 +82,22 @@ powershell -ExecutionPolicy Bypass -File .\dwg2dxf.ps1 -InDwg 'X:\path\in.dwg' -
 
 - `cad_edit.py`：安全改图原语（读取 `浩森模板_图层表.csv` 与 `浩森模板_标注样式.csv`，原地修改自动备份、保存后回读核验）：`stats` / `init-template --scale 50` / `move-layer --from ... --to ...`。
 - `plan_dim.py`：批量合规标注（仅标注尾数为 0 或 5 的墙段，非 0/5 段不暗改几何、输出 `skipped_non5` 清单，自动合并共线与去重，支持 `--dry-run`）。
-- `annot_blocks.py`：纸面标注块工厂 + 文字重叠审计。`add_material_tag(layout, doc, x, y, code, number, material, leader_from=None, arrow_size=0.01)` 插入 `DH-材料索引` 标签（属性只填 `WD` 左格 / `01` 右格 / `R` 框下一行材料名，与 152 模板 `GA-材料索引` 同几何；方框/分隔线色 5 蓝）；`leader_from` 给出时画 `LEADER`（LE/QLEADER 效果）：标签中线 y = 材质点 y → 一段水平直线；否则 → 折线（材质点 → 斜段 → **15mm** 水平落线 → 标签侧边），**不得一段斜直线**；箭头大小 **0.01mm**（样式 `HBA-LEADER`，`ensure_leader_style` 自动建）；`material_tag_columns(vp)` 按视口纸面矩形算标签列锚点（距布局框左右各 50mm）；`check_paper_overlaps(layout, layers)` 检查纸面文字/属性重叠；CLI `python annot_blocks.py audit <dxf> [--layout 布局1]`。地面铺装图整套做法（房间提取→填充→门槛石线→尺寸避让→纸面标注→视口冻结→转换自检）见 `references/10-地面铺装图做法.md`。
+- `annot_blocks.py`：纸面标注块工厂 + 文字重叠审计。`add_material_tag(layout, doc, x, y, code, number, material, leader_from=None, arrow_size=0.1, arrow_scale=None)` 插入 `DH-材料索引` 标签（属性只填 `WD` 左格 / `01` 右格 / `R` 框下一行材料名，与 152 模板 `GA-材料索引` 同几何；方框/分隔线色 5 蓝）；`leader_from` 给出时画 `LEADER`（LE/QLEADER 效果）：标签中线 y = 材质点 y → 一段水平直线；否则 → 折线（材质点 → 斜段 → **15mm** 水平落线 → 标签侧边），**不得一段斜直线**；箭头 = **`CCD_Leader_Arrow` 块**（白色 ">"，2026-12-29 用户 m02986 定；`dimscale = 100/视口比例分母`、`dimasz = 6.667/(1.704×dimscale)`，纸面高 6.667mm 同底图 175 `HBA_100` tick；`ensure_tick_block` + `ensure_leader_style` 自动建）、属性字颜色 **ACI 2 黄**；`material_tag_columns(vp)` 按视口纸面矩形算标签列锚点（距布局框左右各 50mm）；`check_paper_overlaps(layout, layers)` 检查纸面文字/属性重叠；CLI `python annot_blocks.py audit <dxf> [--layout 布局1]`。地面铺装图整套做法（房间提取→填充→门槛石线→尺寸避让→纸面标注→视口冻结→转换自检）见 `references/10-地面铺装图做法.md`。
 - `floor_extract.py`：地面铺装图自动识图（底图 DXF → `extract.json`：`vp` 视口/比例 p2m/冻结层、`groups` 房间多边形+绿色完成面 clip+自动起铺点 start、`doors` 门洞、`drains` 地漏/给排水点、`fd_polys` 完成面闭合轮廓）。`python scripts/floor_extract.py --dxf work\xx\底图.dxf --out work\xx\extract.json`。自动识图 best-effort：公卫/走廊/淋浴常需人工复核。
 - `floor_config.py`：从 `extract.json` 生成 `floor_plan.py` 的 config 骨架（rooms/start/start_arrows、thresholds.doors 过滤去重、slopes kind=auto、elevations ±0.000、dims.offs、title 按 p2m、freeze_vp_ids、brush_dxf 指向 `references/examples/brush.dxf`）；木地板房间默认 DOLMIT 15/90 style1 且 dims=False。`python scripts/floor_config.py --extract work\xx\extract.json --dxf work\xx\底图.dxf --out work\xx\config.json`。生成后必须人工复核 rooms 边界、slopes、materials（空）、elevations 数值。
-- `floor_plan.py`：通用地面铺装图绘制（配置驱动）：房间填充/floors 填充/地砖网格/门槛线 4 边×门+门槛填充/视口换算/尺寸链（文字盒避让 + offs）/淋浴尺寸/纸面材质标签/找坡块（up/down/left/right/auto）/QIPU 起铺点符号/标高放置/VP 冻结/图签比例/保存/重叠审计。`python scripts/floor_plan.py --config work\xx\config.json [--out-dxf out.dxf] [--debug-pick]`。05.127 回归与参考图完全一致（见 `references/10-地面铺装图做法.md` §10）。
+- `floor_plan.py`：通用地面铺装图绘制（配置驱动）：房间填充/floors 填充/地砖网格/门槛线 4 边×门+门槛填充/视口换算/尺寸链（文字盒避让 + offs）/淋浴尺寸/纸面材质标签/找坡块（up/down/left/right/auto）/QIPU 起铺点符号/标高放置/VP 冻结（含全部视口锁定、门扇图层只在第一张平面布置图显示）/图签比例/保存/重叠审计。`python scripts/floor_plan.py --config work\xx\config.json [--out-dxf out.dxf] [--debug-pick]`。05.127 回归与参考图完全一致（见 `references/10-地面铺装图做法.md` §10）。
 - `block_semantics.py`：块语义识别（动态块 `*U`/属性块/嵌套块/MINSERT）：`expand_geometry(insert)` 取当前显示几何、`attrib_values(insert)` 配属性值并报告缺/多 tag、`classify(doc, insert)` 按几何+属性推断 标高/找坡/材料索引/节点索引/门窗/文字；CLI：
 
   ```powershell
   python block_semantics.py digest work\xx.dxf --layout 布局1 --limit 20
   python block_semantics.py insert work\xx.dxf <handle>
+  ```
+
+- `plan_frames.py`：「放平面系统图 / 放平面框」放框协议（`references/12-平面系统图分图做法.md` §五）。以平面布置图的 XREF 图框为源，在布局里往后复制 8 张分图框（间距 15mm，A2 宽 594 → 步距 609），同时复制图名/图号属性块、图签 TITLONE、图名 MTEXT、图名下划线 LINE，以及**布局外但内容落在源图框内的附带块**（如 `zhouxianchicun` 轴线尺寸、`zhouxian1`，插入点在框外、内容包围盒在框内；随图框复制到后面每张，`--frame-height 420`）；图号 `-01` 起顺延（不设上限，前缀沿用源图号；超过 8 张继续 `-09`、`-10`…，图名/SREFF 循环），图名按 平面布置图→平面尺寸定位图→地面铺设图→天花布置图→灯具定位图→开关连线图→强弱电点位图→给排水定位图 顺序自动填，SREFF=FF/FD/FC/RC/CL/CG/EM/WA，图名 MTEXT 比例默认 1:50（`--scale 1:30` 等按底图视口比例）；已有 8 张自动跳过，已有同号分图挪槽不新建。
+
+  ```powershell
+  python scripts/plan_frames.py work\05.dxf --out work\05_frames.dxf
+  # 可选：--layout 布局1 --gap 15 --frame-width 594 --prefix AP1 --scale 1:50 --copies 8 --force
   ```
 
 ## 规范检索 search_std.py（只读、零依赖、省 token）
@@ -186,6 +193,7 @@ python skill_selftest.py
 | `floor_extract.py` | 地面铺装图自动识图：房间多边形/完成面 clip/门洞/地漏/起铺点 → extract.json |
 | `floor_config.py` | extract.json → floor_plan config 骨架（需人工复核房间边界/slopes/materials/elevations） |
 | `floor_plan.py` | 通用地面铺装图绘制（配置驱动，05.127 回归一致） |
+| `plan_frames.py` | 放平面系统图/放平面框：复制平面布置图 XREF 图框往后排 8 张（间距 15、图号 -01 起顺延不设上限、图名按固定顺序、TITLONE SREFF 对应、图名下划线、布局外附带块 zhouxianchicun 等随框复制、图名 MTEXT 比例按底图/--scale） |
 | `legend_place.py` | 图例库放置：`list [--legend 表名]` 列图例项；`place <target.dxf> --legend 表名 [--items a,b] [--whole] --at X,Y [--scale] [--no-text] [--out out.dxf]` 从 `references/examples/图例学习.dwg` 复制图标块+文字到目标图（源 DWG 缺则自动转 `work/legend_src/图例学习.dxf`）；图标按 manifest 单元格：同格→左格→行首格，实体中心归属（合并格按文字 y±2.6），给排水取文字正下方 ±4/9mm，兜底文字左侧 30mm；Importer.import_entity 无返回值需取 `tgt_msp[-1]` 再平移；详见 `references/11-图例做法.md` |
 | `dxf_probe.py` / `dim_probe.py` / `template_probe.py` | 分析底图/模板 |
 | `dwg2dxf.ps1` | DWG → DXF（浩辰 / AutoCAD 自动识别） |

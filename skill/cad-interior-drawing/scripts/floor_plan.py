@@ -696,7 +696,8 @@ def main():
                 y = desired if y is None else min(desired, y - min_gap)
                 x = col_x[col]
                 AB.add_material_tag(ps, doc, x, y, m["wd"], m["no"], m["label"], layer=L_NOTE,
-                                    leader_from=p, leader_layer="0", arrow_size=AB.LEADER_ARROW)
+                                    leader_from=p, leader_layer="0", arrow_size=None,
+                                    arrow_scale=100.0 / (vp.dxf.view_height / vp.dxf.height))
                 nref += 1
                 TAG_BOXES.append(box(x - 0.5, y - 4.6, x + AB.TAG_W + 0.6, y + 5.0))
                 ay = y + 1.5
@@ -973,7 +974,43 @@ def main():
             print("vp", e.dxf.id, "frozen now", len(fl), [x for x in fl if x.startswith("FC-")])
         elif e.dxf.id == VP_ID:
             fl = list(e.frozen_layers)
+            # 地面视口必须显示 FF-Floor-平面地面线、冻结 FC-Ltg-地面灯具（152 / 05.127 实测）
+            if "FF-Floor-平面地面线" in fl:
+                fl.remove("FF-Floor-平面地面线")
+            if "FC-Ltg-地面灯具" in {l.dxf.name for l in doc.layers} and "FC-Ltg-地面灯具" not in fl:
+                fl.append("FC-Ltg-地面灯具")
+            e.frozen_layers = fl
             print("vp", VP_ID, "frozen FC:", [x for x in fl if x.startswith("FC-")])
+
+    # ---- 7c) 所有分图视口锁定；门扇图层只在第一张平面布置图显示（其余视口冻结） ----
+    door_layers = [n for n in ("DS-Doors-门板", "DS-Doorswings-门轨迹线") if n in {l.dxf.name for l in doc.layers}]
+    for e in ps.query("VIEWPORT"):
+        if e.dxf.id == 1:
+            continue
+        e.dxf.flags = int(e.dxf.flags) | 0x4000  # 视口缩放锁定（同 05.127/152 底图）
+        if e.dxf.id != 2:
+            fl = list(e.frozen_layers)
+            for nm in door_layers:
+                if nm not in fl:
+                    fl.append(nm)
+            e.frozen_layers = fl
+    print("vp lock + door-leaf freeze done:", door_layers)
+
+    # ---- 7b) 点图视口：FF-Furn-活动家具 视口颜色覆盖 ACI 251 淡显（不改图层颜色） ----
+    if "FF-Furn-活动家具" in {l.dxf.name for l in doc.layers}:
+        title_mts = [t for t in ps.query("MTEXT") if "比例" in (t.text or "") and t.dxf.layer == "SH-Notes-图签&文字"]
+        vps_all = [v for v in ps.query("VIEWPORT") if v.dxf.id != 1]
+        ovl = doc.layers.get("FF-Furn-活动家具").get_vp_overrides()
+        hit = []
+        for t in title_mts:
+            if any(k in (t.text or "") for k in ("灯具定位图", "开关连线图", "强弱电点位图", "给排水定位图")):
+                if not vps_all:
+                    break
+                vp = min(vps_all, key=lambda v: abs(v.dxf.center.x - t.dxf.insert.x))
+                ovl.set_color(vp.dxf.handle, 251)
+                hit.append((vp.dxf.id, round(t.dxf.insert.x, 1)))
+        ovl.commit()
+        print("FF-Furn 251 overrides:", hit)
 
     # ---- title scale ----
     tcfg = CFG.get("title") or {}
