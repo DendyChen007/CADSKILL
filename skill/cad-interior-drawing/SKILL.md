@@ -20,6 +20,7 @@ description: 室内装修施工图（平面系统图、立面图、节点大样�
 | 放图例 / 图例表 / 图例块与文字 | 图例库（按用户指定项放图例块+文字） | `references/11-图例做法.md`、`scripts/legend_place.py` |
 | 用户说「放立面图 / 放立面框 / 放立面框提示词」 | 流程 C：立面放框开工提问协议（0→4） | `references/08-开工提问协议.md`、`09-一页多题卡片.md` |
 | 用户说「放平面系统图 / 放平面框 / 放平面框提示词」 | 流程 A + 放框协议（规则 27） | `references/12-平面系统图分图做法.md` §五、`scripts/plan_frames.py` |
+| 用户要「一步到位」出整套平面系统图 + 尺寸定位 + 地面 + 立面框 | 流程 A + 一步到位（规则 31） | `references/12-平面系统图分图做法.md` §六、`scripts/plan_set.py`、`scripts/plan_dim.py`、`scripts/elev_frames.py` |
 | 查规范、审图、答疑 | 流程 B：规范审查（0→6） | `references/05-规范审查流程.md`、`06-规范审查报告模板.md`、`references/standards/00-规范库总览.md` |
 | 新规范入库、缺图表补录 | 规则 12 / 15 / 17 | `references/standards/分类索引/00-分类总览.md`、`references/standards/00-图表待补清单.md` |
 | 图集做法 / 节点构造 | 规则 20 | `references/standards/分类索引/15_图集类/00-清单.md` |
@@ -57,6 +58,12 @@ description: 室内装修施工图（平面系统图、立面图、节点大样�
 28. **skill 介入首要规则：不得手搓，缺东西让使用者投喂**——同本条开头的首要规则（2026-12-29 用户定）。
 29. **图框字体缺失（2026-12-29 用户 m02892）**：A2 参照图框 `A2参照图框——勿删.dwg` 的 `HS_中` 样式与主图里 XREF 绑定遗留的嵌套样式 `<图框名>(1)$0$HS_中` 若引用 `0tssdeng.shx` / `0hztxt.shx`（Fonts 里只有不带 0 前缀的 `tssdeng.shx` / `hztxt.shx`），**把这两个样式的字体改成 `tssdeng.shx` + 大字体 `hztxt.shx`**（`HSTK_微黑` → `msyh.ttc`）；图框文件本身和主图两处都要改。**不改 acad.fmp / FONTALT / 注册表映射**，只改图纸文字样式；改前备份、改后回读验证样式字体、再交新版本 DWG。
 30. **后台 CAD 用完必须关掉（2026-12-29 用户 m03152）**：每次后台自动化（`accoreconsole.exe`、COM `AutoCAD.Application`、`dwg2dxf.ps1` 起的 CAD）跑完，**立即结束自己起的 CAD 进程**（accoreconsole 的 QUIT 会挂起 → 跑完 `Stop-Process`；COM 改完 `acad.Quit()` 退出），只保留用户自己开的 CAD；关之前确认不是用户的文档/实例。
+31. **一步到位（2026-12-29 用户 m03503/m03508）**：用户要「一步到位、高效、交付级」出整套图时，不许再一个个手写专用脚本，按下面的通用流水线一次跑完并回读自检：
+   - 05 平面系统图全套（放 8 框 + 8 视口 + 图名/图签/下划线 + 尺寸标注）：`python scripts/plan_set.py <底图.dxf> --out <out.dxf>`；交付级尺寸给 `--dims-spec dims.json`（auto 模式按完成面段/断点/门洞缺口自动标，对齐式断点识别不到会漏，见 `12` §六）。比例自动按底图 VP2 视口实测（175=1:30 → `HBA_30`、图名 `1:30`）。
+   - 尺寸标注口径（05.127 实测）：完成面段分链（`--offset 250`，在完成面外侧/房间内侧）、总尺寸 `--total-offset 550`（上/下内缩、左外置 340）、门洞缺口 20~3000 补标（800/900 等）、`--min-len 80` 纳 80.5 小段、非 0/5 尾数入 `skipped_non5` 不标；默认清掉该层旧标注。
+   - 地面铺设图：仍走 `floor_extract.py` → `floor_config.py` → 人工复核 → `floor_plan.py`（规则 22、`10` §10）；`floor_plan.py` 依赖 `shapely`（缺则 `pip install shapely -i https://pypi.tuna.tsinghua.edu.cn/simple`，默认源会超时）。
+   - 立面框：`python scripts/elev_frames.py --config elev_cfg.json`（按 `08` 协议字段：origin/spacing/items{name,dir,wl,wr,width,height,t_top,t_bottom,ff,turns,door{x1,x2,h}}，只画框几何，不画标注/图名/图框）。
+   - 交付前仍走流程 A 第 5 步硬门槛：渲染目视 → 转 DWG → 回读 DXF 校验 → `dxf_audit.py` / `annot_blocks.py audit` → `04` 清单 → 关后台 CAD。
 
 ## 流程 A：绘图（0 → 5）
 
@@ -98,7 +105,7 @@ description: 室内装修施工图（平面系统图、立面图、节点大样�
 
 ```
 references/  01–14 十四份文档（07=复盘与经验、10=地面铺装图做法 SOP、11=图例库与放置、12=平面系统图分图做法、13=浩森模板总表、14=152 整套图纸绘图框架） · examples/（图例学习.dwg + manifest + 7 张预览、CAD材质填充笔刷版.dwg + brush.dxf + 映射表、floor_05.127_build_floor.py 地面铺装图参考实现） · 浩森模板_*.csv · standards/（00-规范库总览.md、分类索引/、national/、local/）
-scripts/     dwg2dxf.ps1 plan_digest.py dxf_audit.py cad_edit.py plan_dim.py dxf_probe.py dim_probe.py template_probe.py annot_blocks.py block_semantics.py floor_extract.py floor_config.py floor_plan.py legend_place.py plan_frames.py _paths.py search_std.py table_gaps.py standards_check.py skill_selftest.py atlas_pdf2md.py atlas_search.py atlas_kb.py install_onepage_plugin.ps1 README.md
+scripts/     dwg2dxf.ps1 plan_digest.py dxf_audit.py cad_edit.py plan_dim.py plan_set.py elev_frames.py dxf_probe.py dim_probe.py template_probe.py annot_blocks.py block_semantics.py floor_extract.py floor_config.py floor_plan.py legend_place.py plan_frames.py _paths.py search_std.py table_gaps.py standards_check.py skill_selftest.py atlas_pdf2md.py atlas_search.py atlas_kb.py install_onepage_plugin.ps1 README.md
 assets/      dsh-ui-user-questions-onepage/（一页多题卡片插件，随 skill 附带，装法见 09）
 templates/   图框/图例源文件说明（原件随项目提供）
 ```
@@ -116,6 +123,9 @@ templates/   图框/图例源文件说明（原件随项目提供）
   - 动态块识别：`python scripts/block_semantics.py digest work\xx.dxf --layout 布局1 --limit 20`
   - 纸面重叠：`python scripts/annot_blocks.py audit work\xx.dxf`
   - 放平面系统图/放平面框：`python scripts/plan_frames.py work\05.dxf --out work\05_frames.dxf`（规则 27、`12` §五）
+  - 一步到位（放框+8 视口+图名+尺寸）：`python scripts/plan_set.py work\05.dxf --out work\05_set.dxf`（规则 31、`12` §六；交付级尺寸加 `--dims-spec work\dims.json`）
+  - 尺寸标注单独跑：`python scripts/plan_dim.py work\05.dxf --scale auto --out work\05_dim.dxf`
+  - 立面框几何：`python scripts/elev_frames.py --config work\elev_cfg.json`（`08` 协议字段）
   - 地面铺装图三步：`floor_extract.py` → `floor_config.py` → 复核 config → `floor_plan.py`（`10` §10）
   - 图例：`python scripts/legend_place.py list [--legend 灯具图例]`；`place work\xx.dxf --legend 灯具图例 --items 嵌入式筒灯,嵌入式射灯 --at 4300,-600 --out work\xx_out.dxf`
   - 一页多题插件检查：`powershell -NoProfile -ExecutionPolicy Bypass -File scripts\install_onepage_plugin.ps1 -CheckOnly`

@@ -13,7 +13,7 @@
 python -m pip install -r requirements.txt
 ```
 
-（可选国内源：`-i https://pypi.tuna.tsinghua.edu.cn/simple`）
+（可选国内源：`-i https://pypi.tuna.tsinghua.edu.cn/simple`；默认源常 ReadTimeout。`floor_plan.py` 另需 `shapely`，同样走国内源装：`pip install shapely -i https://pypi.tuna.tsinghua.edu.cn/simple`）
 
 ## 工作目录（work folder）怎么定
 
@@ -81,7 +81,9 @@ powershell -ExecutionPolicy Bypass -File .\dwg2dxf.ps1 -InDwg 'X:\path\in.dwg' -
   ```
 
 - `cad_edit.py`：安全改图原语（读取 `浩森模板_图层表.csv` 与 `浩森模板_标注样式.csv`，原地修改自动备份、保存后回读核验）：`stats` / `init-template --scale 50` / `move-layer --from ... --to ...`。
-- `plan_dim.py`：批量合规标注（仅标注尾数为 0 或 5 的墙段，非 0/5 段不暗改几何、输出 `skipped_non5` 清单，自动合并共线与去重，支持 `--dry-run`）。
+- `plan_dim.py`：批量合规尺寸标注（05.127 口径，`12` §六）：`--scale auto` 按布局 VP2 视口实测比例（175=1:30 → `HBA_30`）；从 `FD-FINISHED-完成面` 提水平/竖直线段，`--offset 250` 分链（在完成面外侧/房间内侧），`--min-len 80`，完成面转折点 + 墙线（`BS-Walls-墙体`/`BS-WALL-新建墙体`）门洞边线作断点，同线相邻完成面段缺口 20~3000 补标门洞宽；总尺寸 `--total-offset 550`（闭合多段线优先，开口时用完成面段外接框，左外置 340）；尾数非 0/5 入 `skipped_non5` 不标；默认清掉 `--dim-layer`（默认 `FD-DIM-平面尺寸定位`）旧标注；`--spec dims.json` 显式给表（`[[p1],[p2],[base],angle]`，175 20 条全对，auto 16 条）；标注限定 VP2 模型范围（外扩 200）；`--dry-run` 预览。
+- `plan_set.py`：05 平面系统图**一步到位**（`12` §六）：放 8 框（调 plan_frames）→ 新建/复用 VP3–VP9（中心=底图 VP2 中心+609×i、同 view_center/view_height、`flags |= 0x4000` 锁定）→ 按分图冻结（门扇第 2 张起冻结；地面图显示 `FF-Floor-平面地面线`、冻结 `FC-Ltg-地面灯具`；`FF-Furn-活动家具` 视口 id≥3 覆盖 251）→ 图名宽度（39.6/51.59/29.57）+ 比例文字（按底图实测，175=1:30）+ 下划线 55mm → 调 plan_dim 标尺寸。`python scripts/plan_set.py work\05.dxf --out work\05_set.dxf [--dims-spec dims.json] [--no-dims] [--copies 8]`。
+- `elev_frames.py`：立面框几何（`08` 协议字段，只画框）：`python scripts/elev_frames.py --config work\elev_cfg.json`；config：`source_dxf/out_dxf/origin/spacing/items[{name,dir,wl,wr,width,height,t_top,t_bottom,ff,turns,door{x1,x2,h}}]`；顶底板（BS-Walls-墙体 随层 + SOLID `BS-Dorp Board-降板` 253）、左右墙矩形、完成地面线（0 层色 5）、转折线（0 层色 2）、门洞两竖线+顶横线（不画门扇）；不画标注/图名/图框。
 - `annot_blocks.py`：纸面标注块工厂 + 文字重叠审计。`add_material_tag(layout, doc, x, y, code, number, material, leader_from=None, arrow_size=0.1, arrow_scale=None)` 插入 `DH-材料索引` 标签（属性只填 `WD` 左格 / `01` 右格 / `R` 框下一行材料名，与 152 模板 `GA-材料索引` 同几何；方框/分隔线色 5 蓝）；`leader_from` 给出时画 `LEADER`（LE/QLEADER 效果）：标签中线 y = 材质点 y → 一段水平直线；否则 → 折线（材质点 → 斜段 → **15mm** 水平落线 → 标签侧边），**不得一段斜直线**；箭头 = **`CCD_Leader_Arrow` 块**（白色 ">"，2026-12-29 用户 m02986 定；`dimscale = 100/视口比例分母`、`dimasz = 6.667/(1.704×dimscale)`，纸面高 6.667mm 同底图 175 `HBA_100` tick；`ensure_tick_block` + `ensure_leader_style` 自动建）、属性字颜色 **ACI 2 黄**；`material_tag_columns(vp)` 按视口纸面矩形算标签列锚点（距布局框左右各 50mm）；`check_paper_overlaps(layout, layers)` 检查纸面文字/属性重叠；CLI `python annot_blocks.py audit <dxf> [--layout 布局1]`。地面铺装图整套做法（房间提取→填充→门槛石线→尺寸避让→纸面标注→视口冻结→转换自检）见 `references/10-地面铺装图做法.md`。
 - `floor_extract.py`：地面铺装图自动识图（底图 DXF → `extract.json`：`vp` 视口/比例 p2m/冻结层、`groups` 房间多边形+绿色完成面 clip+自动起铺点 start、`doors` 门洞、`drains` 地漏/给排水点、`fd_polys` 完成面闭合轮廓）。`python scripts/floor_extract.py --dxf work\xx\底图.dxf --out work\xx\extract.json`。自动识图 best-effort：公卫/走廊/淋浴常需人工复核。
 - `floor_config.py`：从 `extract.json` 生成 `floor_plan.py` 的 config 骨架（rooms/start/start_arrows、thresholds.doors 过滤去重、slopes kind=auto、elevations ±0.000、dims.offs、title 按 p2m、freeze_vp_ids、brush_dxf 指向 `references/examples/brush.dxf`）；木地板房间默认 DOLMIT 15/90 style1 且 dims=False。`python scripts/floor_config.py --extract work\xx\extract.json --dxf work\xx\底图.dxf --out work\xx\config.json`。生成后必须人工复核 rooms 边界、slopes、materials（空）、elevations 数值。
@@ -187,7 +189,9 @@ python skill_selftest.py
 | `plan_digest.py` | 一条命令识图摘要（含门窗编号解码/公区标签/图签与布局/XREF 归一化 + JSON） |
 | `dxf_audit.py` | 出图自动自检 + 离线交互 SVG 高亮报告（`--preview`） |
 | `cad_edit.py` | 安全改图原语（浩森模板建层/HBA 样式/批量归层/自动备份） |
-| `plan_dim.py` | 批量合规尺寸标注（仅标 0/5 尾数、自动去重、`--dry-run`） |
+| `plan_dim.py` | 批量合规尺寸标注（05.127 口径：完成面分链 250 / 总尺寸 550 / 门洞缺口补标 / 非 0/5 入 skipped_non5 / `--scale auto` / `--spec` 显式表） |
+| `plan_set.py` | 05 平面系统图一步到位（8 框+8 视口+图名/图签/下划线+尺寸） |
+| `elev_frames.py` | 立面框几何（按 08 协议字段，只画框不标注） |
 | `annot_blocks.py` | 纸面标注块工厂（材料索引/标高/找坡）+ 文字重叠审计 |
 | `block_semantics.py` | 动态块/属性块/嵌套块/MINSERT 语义识别与摘要 |
 | `floor_extract.py` | 地面铺装图自动识图：房间多边形/完成面 clip/门洞/地漏/起铺点 → extract.json |
