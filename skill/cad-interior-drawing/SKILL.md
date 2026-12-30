@@ -64,6 +64,7 @@ description: 室内装修施工图（平面系统图、立面图、节点大样�
    - 地面铺设图：仍走 `floor_extract.py` → `floor_config.py` → 人工复核 → `floor_plan.py`（规则 22、`10` §10）；`floor_plan.py` 依赖 `shapely`（缺则 `pip install shapely -i https://pypi.tuna.tsinghua.edu.cn/simple`，默认源会超时）。
    - 立面框：`python scripts/elev_frames.py --config elev_cfg.json`（按 `08` 协议字段：origin/spacing/items{name,dir,wl,wr,width,height,t_top,t_bottom,ff,turns,door{x1,x2,h}}，只画框几何，不画标注/图名/图框）。
    - 交付前仍走流程 A 第 5 步硬门槛：渲染目视 → 转 DWG → 回读 DXF 校验 → `dxf_audit.py` / `annot_blocks.py audit` → `04` 清单 → 关后台 CAD。
+   - **149 户型补充（2026-12-30）**：旧层底图放 8 框要映射公共层（墙 WALL、家具 FF-Furn 等），AP-02..08 视口 `frozen=全部层−可见层`（不含 0/Defpoints）；**淡显三层**（`FF-Fixt-固定家具`、`FF-Fixt-固定洁具`、`FF-Furn-活动家具`）自第 5 张（灯具定位图，VP id=6）起 ACI 251、不冻结，第 4 张及之前冻结；地面：玄关并入客餐厅同一 800 网格（砖线跨区连续）、地板房间 clip 有洞时 `fill.style=0`（NESTED）、飘窗台石材按项目要求填并标索引（不写死）；`floor_extract --room-keys` 要显式列全房间名（默认缺「次卧一/次卧二/封闭阳台」）；FD-DIM 端点用 `FD-FINISHED-完成面` 顶点/转折点与窗洞牙口点（不是 WINDOW 块 bbox）、总宽/总深补标、端点 0/5 吸附（量测=显示 `text='<>'`）；材质标签列按就近侧；详 `07` 2026-12-30 条。
 
 ## 流程 A：绘图（0 → 5）
 
